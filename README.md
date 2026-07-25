@@ -3,10 +3,6 @@
 This repository provides an automated script to install **Docker Engine** + **Docker Compose** on an **Ubuntu VPS**.
 
 > **Repo URL:** https://github.com/go2ismail/how-to-install-docker.git
-> **Video Tutorial:** https://www.youtube.com/watch?v=diEwoDsNY7o
-
-📺 **Video Tutorial**
-Watch the full setup walkthrough on YouTube: https://www.youtube.com/watch?v=diEwoDsNY7o
 
 ---
 
@@ -109,6 +105,12 @@ sudo docker run hello-world
 ```
 
 If successful, you will see a welcome message from Docker.
+
+---
+
+## 📺 Video Tutorial
+
+Watch the full setup walkthrough on YouTube: https://www.youtube.com/watch?v=diEwoDsNY7o
 
 ---
 
