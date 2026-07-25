@@ -2,85 +2,84 @@
 
 # ============================================================
 # install_docker.sh
-# Script instalasi Docker untuk Ubuntu VPS
+# Automated Docker installation script for Ubuntu VPS
 # Repo: https://github.com/go2ismail/how-to-install-docker.git
 # ============================================================
 
 set -e
 
-WARNING="\e[33m[!]\e[0m"
 INFO="\e[36m[i]\e[0m"
 SUCCESS="\e[32m[v]\e[0m"
 ERROR="\e[31m[x]\e[0m"
 
-# Cek apakah script dijalankan dengan sudo / root
+# Check if script is run with sudo / root
 if [ "$EUID" -ne 0 ]; then
-  echo -e "$ERROR Script ini harus dijalankan dengan sudo."
-  echo "  Contoh: sudo ./install_docker.sh"
+  echo -e "$ERROR This script must be run with sudo."
+  echo "  Usage: sudo ./install_docker.sh"
   exit 1
 fi
 
-echo -e "$INFO Memulai instalasi Docker..."
+echo -e "$INFO Starting Docker installation..."
 
 # ------------------------------------------------------------
 # 1. Update package index
 # ------------------------------------------------------------
-echo -e "$INFO Mengupdate package list..."
+echo -e "$INFO Updating package list..."
 apt update -y
 
 # ------------------------------------------------------------
-# 2. Install paket prerequisite
+# 2. Install prerequisite packages
 # ------------------------------------------------------------
-echo -e "$INFO Menginstall paket prerequisite..."
+echo -e "$INFO Installing prerequisite packages..."
 apt install -y ca-certificates curl gnupg lsb-release
 
 # ------------------------------------------------------------
-# 3. Tambah GPG key resmi Docker
+# 3. Add Docker's official GPG key
 # ------------------------------------------------------------
-echo -e "$INFO Menambahkan GPG key Docker..."
+echo -e "$INFO Adding Docker GPG key..."
 install -m 0755 -d /etc/apt/keyrings
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
 chmod a+r /etc/apt/keyrings/docker.asc
 
 # ------------------------------------------------------------
-# 4. Setup repository Docker (stable)
+# 4. Set up Docker repository (stable)
 # ------------------------------------------------------------
-echo -e "$INFO Menambahkan repository Docker..."
+echo -e "$INFO Adding Docker repository..."
 echo \
   "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
   $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
   tee /etc/apt/sources.list.d/docker.list > /dev/null
 
 # ------------------------------------------------------------
-# 5. Update package index (lagi) & install Docker
+# 5. Update package index again & install Docker
 # ------------------------------------------------------------
-echo -e "$INFO Mengupdate package list dengan repo Docker..."
+echo -e "$INFO Updating package list with Docker repo..."
 apt update -y
 
-echo -e "$INFO Menginstall Docker Engine..."
+echo -e "$INFO Installing Docker Engine..."
 apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
 # ------------------------------------------------------------
-# 6. Verifikasi instalasi
+# 6. Verify installation
 # ------------------------------------------------------------
 echo ""
-echo -e "$SUCCESS Instalasi selesai!"
+echo -e "$SUCCESS Installation complete!"
 echo ""
-echo -e "$INFO Versi Docker yang terinstall:"
+echo -e "$INFO Installed Docker version:"
 docker --version
 
 echo ""
-echo -e "$INFO Versi Docker Compose yang terinstall:"
+echo -e "$INFO Installed Docker Compose version:"
 docker compose version
 
 echo ""
-echo -e "$INFO Menjalankan test container (hello-world)..."
+echo -e "$INFO Running test container (hello-world)..."
 docker run hello-world
 
 echo ""
-echo -e "$SUCCESS Semua langkah berhasil!"
+echo -e "$SUCCESS All steps completed successfully!"
 echo ""
-echo "  Catatan: Karena Anda tidak menambahkan user ke grup docker,"
-echo "  setiap perintah docker HARUS menggunakan sudo."
-echo "  Contoh: sudo docker ps"
+echo "  Note: You are NOT added to the docker group, so"
+echo "  every docker command MUST be prefixed with sudo."
+echo "  Example: sudo docker ps"
 echo ""

@@ -1,30 +1,30 @@
 # How To Install Docker
 
-Repositori ini berisi script otomatis untuk instalasi **Docker Engine** + **Docker Compose** di **Ubuntu VPS**.
+This repository provides an automated script to install **Docker Engine** + **Docker Compose** on an **Ubuntu VPS**.
 
 > **Repo URL:** https://github.com/go2ismail/how-to-install-docker.git
 
 ---
 
-## Prasyarat
+## Prerequisites
 
 - Ubuntu VPS (20.04 / 22.04 / 24.04)
-- Akses **root** atau user dengan hak **sudo**
-- Koneksi internet
+- **root** access or a user with **sudo** privileges
+- Internet connection
 
 ---
 
-## Langkah-Langkah
+## Step-by-Step Guide
 
-### 1. Login ke VPS
+### 1. Login to your VPS
 
-SSH ke server menggunakan IP berikut:
+SSH into your server using the following IP:
 
 ```bash
 ssh root@213.199.54.49
 ```
 
-Jika Anda menggunakan user biasa (bukan root), gunakan:
+If you are using a regular user (not root):
 
 ```bash
 ssh user@213.199.54.49
@@ -32,7 +32,7 @@ ssh user@213.199.54.49
 
 ---
 
-### 2. Install Git (jika belum ada)
+### 2. Install Git (if not already installed)
 
 ```bash
 sudo apt update
@@ -41,13 +41,13 @@ sudo apt install git -y
 
 ---
 
-### 3. Clone repositori ini
+### 3. Clone this repository
 
 ```bash
 git clone https://github.com/go2ismail/how-to-install-docker.git
 ```
 
-Masuk ke folder hasil clone:
+Navigate into the cloned folder:
 
 ```bash
 cd how-to-install-docker
@@ -55,93 +55,93 @@ cd how-to-install-docker
 
 ---
 
-### 4. Jalankan script instalasi
+### 4. Run the installation script
 
-Beri izin eksekusi lalu jalankan dengan **sudo**:
+Make the script executable and run it with **sudo**:
 
 ```bash
 chmod +x install_docker.sh
 sudo ./install_docker.sh
 ```
 
-Script akan melakukan semua langkah berikut secara otomatis:
+The script will automatically perform the following steps:
 
 1. Update package list
-2. Install prerequisite (`ca-certificates`, `curl`, `gnupg`, `lsb-release`)
-3. Tambah GPG key resmi Docker
-4. Setup repository Docker stable
-5. Install Docker Engine, containerd, Docker Compose plugin
-6. Verifikasi versi yang terinstall
-7. Test dengan container `hello-world`
+2. Install prerequisites (`ca-certificates`, `curl`, `gnupg`, `lsb-release`)
+3. Add Docker's official GPG key
+4. Set up the Docker stable repository
+5. Install Docker Engine, containerd, and Docker Compose plugin
+6. Verify installed versions
+7. Test with the `hello-world` container
 
-> ⚠️ **Catatan:** Script tidak menambahkan user ke grup `docker`. Setiap perintah Docker **harus** menggunakan `sudo`.
+> ⚠️ **Note:** The script does **NOT** add your user to the `docker` group. Every Docker command **must** be prefixed with `sudo`.
 
 ---
 
-### 5. Verifikasi instalasi
+### 5. Verify the installation
 
-Setelah script selesai, Anda bisa cek kembali dengan perintah berikut:
+After the script finishes, you can double-check with the following commands:
 
-#### Cek versi Docker
+#### Check Docker version
 
 ```bash
 sudo docker --version
 ```
 
-Contoh output: `Docker version 27.1.1, build ...`
+Expected output: `Docker version 27.1.1, build ...`
 
-#### Cek versi Docker Compose
+#### Check Docker Compose version
 
 ```bash
 sudo docker compose version
 ```
 
-Contoh output: `Docker Compose version v2.29.2`
+Expected output: `Docker Compose version v2.29.2`
 
-#### Test jalan container
+#### Run a test container
 
 ```bash
 sudo docker run hello-world
 ```
 
-Jika berhasil, akan muncul pesan selamat datang dari Docker.
+If successful, you will see a welcome message from Docker.
 
 ---
 
-## 10 Perintah Docker Umum
+## 10 Common Docker Commands
 
-Berikut 10 perintah Docker yang sering digunakan:
+Here are 10 frequently used Docker commands:
 
-| No | Perintah | Deskripsi |
-|----|----------|-----------|
-| 1 | `sudo docker ps` | Menampilkan container yang sedang berjalan |
-| 2 | `sudo docker ps -a` | Menampilkan semua container (termasuk yang berhenti) |
-| 3 | `sudo docker images` | Menampilkan daftar image yang tersimpan lokal |
-| 4 | `sudo docker pull <image>` | Mendownload image dari Docker Hub (contoh: `sudo docker pull nginx`) |
-| 5 | `sudo docker run <image>` | Menjalankan container dari image (contoh: `sudo docker run -d -p 80:80 nginx`) |
-| 6 | `sudo docker stop <container_id>` | Menghentikan container yang sedang berjalan |
-| 7 | `sudo docker rm <container_id>` | Menghapus container (container harus berhenti dulu) |
-| 8 | `sudo docker rmi <image_id>` | Menghapus image dari penyimpanan lokal |
-| 9 | `sudo docker logs <container_id>` | Melihat log output dari sebuah container |
-| 10 | `sudo docker exec -it <container_id> bash` | Masuk ke dalam container yang sedang berjalan (mode interaktif) |
+| No | Command | Description |
+|----|---------|-------------|
+| 1 | `sudo docker ps` | List running containers |
+| 2 | `sudo docker ps -a` | List all containers (including stopped) |
+| 3 | `sudo docker images` | List locally stored images |
+| 4 | `sudo docker pull <image>` | Download an image from Docker Hub (e.g. `sudo docker pull nginx`) |
+| 5 | `sudo docker run <image>` | Run a container from an image (e.g. `sudo docker run -d -p 80:80 nginx`) |
+| 6 | `sudo docker stop <container_id>` | Stop a running container |
+| 7 | `sudo docker rm <container_id>` | Remove a container (must be stopped first) |
+| 8 | `sudo docker rmi <image_id>` | Remove an image from local storage |
+| 9 | `sudo docker logs <container_id>` | View log output of a container |
+| 10 | `sudo docker exec -it <container_id> bash` | Open an interactive shell inside a running container |
 
 ---
 
-## Contoh Penggunaan Singkat
+## Quick Usage Example
 
-Menjalankan Nginx di port 80:
+Run Nginx on port 80:
 
 ```bash
 sudo docker run -d --name web-nginx -p 80:80 nginx
 ```
 
-Melihat container berjalan:
+List running containers:
 
 ```bash
 sudo docker ps
 ```
 
-Menghentikan dan menghapus container:
+Stop and remove the container:
 
 ```bash
 sudo docker stop web-nginx
@@ -150,6 +150,6 @@ sudo docker rm web-nginx
 
 ---
 
-## Lisensi
+## License
 
 MIT
